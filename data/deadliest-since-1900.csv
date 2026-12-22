@@ -1,0 +1,22 @@
+rank,id,event,year,country,cause,deaths,total_deaths
+1,2439,Indian Ocean,2004,Indonesia,Earthquake,227899,227899
+2,5413,"Tohoku, Japan",2011,Japan,Earthquake,18423,18423
+3,1829,"Kamchatka, Russia",1952,Russia,Earthquake,10000,10000
+4,2086,"Moro Gulf, Philippines",1976,Philippines,Earthquake,6800,8000
+5,5689,"Sulawesi, Indonesia",2018,Indonesia,Earthquake and landslide,4340,4340
+6,1661,"Sanriku, Japan",1933,Japan,Earthquake,3022,3022
+7,1902,Southern Chile,1960,Chile,Earthquake,2226,2226
+8,1349,"Sumatra, Indonesia",1907,Indonesia,Earthquake,2188,2188
+9,1373,"Messina, Italy",1908,Italy,Earthquake and landslide,2000,80000
+9,5569,"Vajont dam, Italy",1963,Italy,Landslide,2000,2000
+11,1765,Dominican Republic,1946,Dominican Republic,Earthquake,1790,1790
+12,2281,Papua New Guinea,1998,Papua New Guinea,Earthquake and landslide,1636,1636
+13,1770,"Nankai, Japan",1946,Japan,Earthquake,1362,1362
+14,2115,"Lembata, Indonesia",1979,Indonesia,Landslide,1239,1239
+15,1756,"Tonankai, Japan",1944,Japan,Earthquake,1223,1223
+16,2214,"Flores, Indonesia",1992,Indonesia,Earthquake and landslide,1169,2500
+17,1331,Ecuador,1906,Ecuador,Earthquake,1000,1000
+18,2832,"Java, Indonesia",2006,Indonesia,Earthquake,802,802
+19,2011,"Makassar Strait, Indonesia",1969,Indonesia,Earthquake,600,664
+19,5535,"Chungar, Peru",1971,Peru,Landslide,600,600
+19,2122,"Tumaco, Colombia",1979,Colombia,Earthquake,600,600

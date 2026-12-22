@@ -1,0 +1,92 @@
+{
+  "retrieved": "2026-12-22",
+  "userAgent": "datahub-commons-refresh/1.0 (+https://github.com/datasets; hello@datahub.io)",
+  "events": 3146,
+  "joined": {
+    "name": "events.json",
+    "bytes": 1302490,
+    "sha256": "1cf137680fc706f06f6d93b6d2acd5a0dca5a5dbe1d018318a5f6cde9acd8950"
+  },
+  "files": [
+    {
+      "url": "https://www.ngdc.noaa.gov/hazel/hazard-service/api/v1/tsunamis/events?itemsPerPage=200&page=1",
+      "bytes": 70248,
+      "sha256": "e0c9f9d7d369a36ae859f6d4d97e213845ebb946e2a446edf8531ee50cb345d8"
+    },
+    {
+      "url": "https://www.ngdc.noaa.gov/hazel/hazard-service/api/v1/tsunamis/events?itemsPerPage=200&page=2",
+      "bytes": 70706,
+      "sha256": "4d441df5c7b1b0b8f86b8e4c0f9219a7d6a4ffce044d30a0baaf19ed42360d2f"
+    },
+    {
+      "url": "https://www.ngdc.noaa.gov/hazel/hazard-service/api/v1/tsunamis/events?itemsPerPage=200&page=3",
+      "bytes": 69409,
+      "sha256": "6eda4ccea81e555e059bed5a70ca451d8b2b8b735f4308d81342e58d236c5f7d"
+    },
+    {
+      "url": "https://www.ngdc.noaa.gov/hazel/hazard-service/api/v1/tsunamis/events?itemsPerPage=200&page=4",
+      "bytes": 65665,
+      "sha256": "cf89713d514f7db25b5d3d667cbb433d6b07d555bb54e1f4a3dd925b9ea52b0f"
+    },
+    {
+      "url": "https://www.ngdc.noaa.gov/hazel/hazard-service/api/v1/tsunamis/events?itemsPerPage=200&page=5",
+      "bytes": 72155,
+      "sha256": "e90b538217803f01579567a025c3dd1b8ae197dd87ee6aa32b9bbc968131ef96"
+    },
+    {
+      "url": "https://www.ngdc.noaa.gov/hazel/hazard-service/api/v1/tsunamis/events?itemsPerPage=200&page=6",
+      "bytes": 79076,
+      "sha256": "af53bcd8cfcc6c80331050a1fccb8e32b87a6cdac5bf9e6f2cc3ff34b2e9e8ef"
+    },
+    {
+      "url": "https://www.ngdc.noaa.gov/hazel/hazard-service/api/v1/tsunamis/events?itemsPerPage=200&page=7",
+      "bytes": 84632,
+      "sha256": "7e9c77c495e057c1cc925bd390c27a78076c752137ef8c3b5765d61a3cec6993"
+    },
+    {
+      "url": "https://www.ngdc.noaa.gov/hazel/hazard-service/api/v1/tsunamis/events?itemsPerPage=200&page=8",
+      "bytes": 90124,
+      "sha256": "9a9108a00f71d7025d782809c16f09e8adc2af13a26e7bb8dc3b5547a37de1f9"
+    },
+    {
+      "url": "https://www.ngdc.noaa.gov/hazel/hazard-service/api/v1/tsunamis/events?itemsPerPage=200&page=9",
+      "bytes": 87693,
+      "sha256": "0c24a8061a2264431b05811612b65aba8296783f034618f20e49ab1449d5bc63"
+    },
+    {
+      "url": "https://www.ngdc.noaa.gov/hazel/hazard-service/api/v1/tsunamis/events?itemsPerPage=200&page=10",
+      "bytes": 73132,
+      "sha256": "7400866c3c2abef63aead84f69dc77e6bed4b9bcd48bd2f0dabab5440c635ce4"
+    },
+    {
+      "url": "https://www.ngdc.noaa.gov/hazel/hazard-service/api/v1/tsunamis/events?itemsPerPage=200&page=11",
+      "bytes": 64522,
+      "sha256": "737fcd334f384260859fa00ac2c22807607820f7e289378accb06ba7c89219f4"
+    },
+    {
+      "url": "https://www.ngdc.noaa.gov/hazel/hazard-service/api/v1/tsunamis/events?itemsPerPage=200&page=12",
+      "bytes": 71443,
+      "sha256": "555a91295c64f2aff99b742606bad17d4006be5c9314b4eae31d68810f7747f5"
+    },
+    {
+      "url": "https://www.ngdc.noaa.gov/hazel/hazard-service/api/v1/tsunamis/events?itemsPerPage=200&page=13",
+      "bytes": 71921,
+      "sha256": "ff493001af6c54e462e4985f84a44d5634d9e423b0a6bd83efa68ba7d552b771"
+    },
+    {
+      "url": "https://www.ngdc.noaa.gov/hazel/hazard-service/api/v1/tsunamis/events?itemsPerPage=200&page=14",
+      "bytes": 80437,
+      "sha256": "dabb70b84de2f8be2f0bff79c6f41001b5793a136be35e3d716bd6faeb974d19"
+    },
+    {
+      "url": "https://www.ngdc.noaa.gov/hazel/hazard-service/api/v1/tsunamis/events?itemsPerPage=200&page=15",
+      "bytes": 74147,
+      "sha256": "77fb540885b36780db04cad0027de3ff69d9a6b57504cf829ae0a0d914a0e14f"
+    },
+    {
+      "url": "https://www.ngdc.noaa.gov/hazel/hazard-service/api/v1/tsunamis/events?itemsPerPage=200&page=16",
+      "bytes": 44480,
+      "sha256": "4f95e707a906b170ddb387859d024b5153ecca66463a21c0dd6cb6ad3a0653e4"
+    }
+  ]
+}

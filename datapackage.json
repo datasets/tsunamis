@@ -1,0 +1,866 @@
+{
+  "name": "tsunamis",
+  "title": "Tsunamis: Causes, Wave Heights and Deaths",
+  "description": "Every recorded tsunami since 2000 BC: date, place, cause, how certain it is, highest wave and deaths. The one in the Indian Ocean in 2004 accounts for about three in four of all tsunami deaths since 1900.",
+  "keywords": [
+    "tsunamis",
+    "list of tsunamis",
+    "tsunami data",
+    "tsunami deaths",
+    "deadliest tsunamis",
+    "highest tsunami wave",
+    "megatsunami",
+    "natural disasters",
+    "earthquakes"
+  ],
+  "licenses": [
+    {
+      "name": "US-PD",
+      "title": "US Public Domain",
+      "path": "https://www.ncei.noaa.gov/access/metadata/landing-page/bin/iso?id=gov.noaa.ngdc.mgg.hazards:G02151"
+    }
+  ],
+  "sources": [
+    {
+      "title": "NOAA National Centers for Environmental Information, NCEI/WDS Global Historical Tsunami Database (doi:10.7289/V5PN93H7)",
+      "path": "https://www.ncei.noaa.gov/products/natural-hazards/tsunamis-earthquakes-volcanoes/tsunamis"
+    }
+  ],
+  "upkeep": {
+    "mode": "living",
+    "refresh": "monthly",
+    "workflow": ".github/workflows/update.yml",
+    "maxLagDays": 240,
+    "gate": {
+      "minRows": 2850,
+      "key": "id",
+      "maxKeyLoss": 0.01,
+      "dateField": "date",
+      "noFutureDates": true,
+      "resources": {
+        "data/excluded-entries.csv": {
+          "minRows": 200,
+          "key": "id",
+          "maxKeyLoss": 0.1
+        },
+        "data/deadliest-since-1900.csv": {
+          "minRows": 20,
+          "key": "id",
+          "maxKeyLoss": 0.25,
+          "dateField": "year"
+        },
+        "data/highest-waves.csv": {
+          "minRows": 20,
+          "key": "id",
+          "maxKeyLoss": 0.25,
+          "dateField": "year"
+        }
+      }
+    }
+  },
+  "status": "monitored",
+  "resources": [
+    {
+      "path": "data/events.csv",
+      "name": "events",
+      "title": "Tsunamis since 2000 BC, one row per event",
+      "mediatype": "text/csv",
+      "format": "csv",
+      "encoding": "utf-8",
+      "schema": {
+        "primaryKey": [
+          "id"
+        ],
+        "fields": [
+          {
+            "name": "id",
+            "type": "integer",
+            "description": "NOAA's event number.",
+            "constraints": {
+              "required": true
+            }
+          },
+          {
+            "name": "year",
+            "type": "integer",
+            "description": "Year. Negative years are BC, so -426 is 426 BC.",
+            "constraints": {
+              "required": true,
+              "minimum": -2000
+            }
+          },
+          {
+            "name": "month",
+            "type": "integer",
+            "description": "Month, 1 to 12. Blank if not known.",
+            "constraints": {
+              "minimum": 1,
+              "maximum": 12
+            }
+          },
+          {
+            "name": "day",
+            "type": "integer",
+            "description": "Day of the month. Blank if not known.",
+            "constraints": {
+              "minimum": 1,
+              "maximum": 31
+            }
+          },
+          {
+            "name": "date",
+            "type": "date",
+            "description": "Full date (YYYY-MM-DD) when year, month and day are all known and the year is AD. In universal time for modern events, so the local date can be a day different."
+          },
+          {
+            "name": "country",
+            "type": "string",
+            "description": "Country, or sea, where the tsunami started, not every country it hit."
+          },
+          {
+            "name": "location",
+            "type": "string",
+            "description": "Place where the tsunami started, as NOAA names it."
+          },
+          {
+            "name": "region",
+            "type": "string",
+            "description": "NOAA's region, such as Mediterranean Sea or Japan."
+          },
+          {
+            "name": "latitude",
+            "type": "number",
+            "description": "Latitude of the source in degrees. Approximate before 1900.",
+            "constraints": {
+              "minimum": -90,
+              "maximum": 90
+            }
+          },
+          {
+            "name": "longitude",
+            "type": "number",
+            "description": "Longitude of the source in degrees. Approximate before 1900.",
+            "constraints": {
+              "minimum": -180,
+              "maximum": 180
+            }
+          },
+          {
+            "name": "cause",
+            "type": "string",
+            "description": "What set off the tsunami, in NOAA's words.",
+            "constraints": {
+              "enum": [
+                "Unknown",
+                "Earthquake",
+                "Questionable earthquake",
+                "Earthquake and landslide",
+                "Volcano and earthquake",
+                "Volcano, earthquake and landslide",
+                "Volcano",
+                "Volcano and landslide",
+                "Landslide",
+                "Meteorological",
+                "Explosion",
+                "Astronomical tide"
+              ]
+            }
+          },
+          {
+            "name": "validity",
+            "type": "string",
+            "description": "How sure NOAA is that it happened.",
+            "constraints": {
+              "enum": [
+                "Very doubtful",
+                "Questionable",
+                "Probable",
+                "Definite"
+              ]
+            }
+          },
+          {
+            "name": "earthquake_magnitude",
+            "type": "number",
+            "description": "Magnitude of the earthquake, where there was one and it is known.",
+            "constraints": {
+              "minimum": 0,
+              "maximum": 10
+            }
+          },
+          {
+            "name": "max_water_height_m",
+            "type": "number",
+            "description": "Highest point the water reached above sea level (or above the lake), in metres, at any place it was measured.",
+            "constraints": {
+              "minimum": 0
+            }
+          },
+          {
+            "name": "places_observed",
+            "type": "integer",
+            "description": "Number of places where NOAA has a record of the wave.",
+            "constraints": {
+              "minimum": 0
+            }
+          },
+          {
+            "name": "deaths",
+            "type": "integer",
+            "description": "Deaths from the tsunami. Can include people killed by the earthquake where the two were never counted apart. Blank means no number recorded, not zero.",
+            "constraints": {
+              "minimum": 1
+            }
+          },
+          {
+            "name": "deaths_range",
+            "type": "string",
+            "description": "Tsunami deaths as a range. Present for some events that have no exact number.",
+            "constraints": {
+              "enum": [
+                "1 to 50",
+                "51 to 100",
+                "101 to 1,000",
+                "Over 1,000"
+              ]
+            }
+          },
+          {
+            "name": "total_deaths",
+            "type": "integer",
+            "description": "Deaths from the tsunami and whatever caused it together, such as the earthquake or eruption.",
+            "constraints": {
+              "minimum": 1
+            }
+          },
+          {
+            "name": "total_deaths_range",
+            "type": "string",
+            "description": "Total deaths as a range.",
+            "constraints": {
+              "enum": [
+                "1 to 50",
+                "51 to 100",
+                "101 to 1,000",
+                "Over 1,000"
+              ]
+            }
+          },
+          {
+            "name": "inland_water",
+            "type": "string",
+            "description": "yes if the wave was in a lake or river, no if it was in the sea.",
+            "constraints": {
+              "enum": [
+                "yes",
+                "no"
+              ]
+            }
+          }
+        ]
+      }
+    },
+    {
+      "path": "data/deadliest-since-1900.csv",
+      "name": "deadliest-since-1900",
+      "title": "The 20 deadliest tsunamis since 1900 (and ties)",
+      "mediatype": "text/csv",
+      "format": "csv",
+      "encoding": "utf-8",
+      "schema": {
+        "primaryKey": [
+          "id"
+        ],
+        "fields": [
+          {
+            "name": "rank",
+            "type": "integer",
+            "description": "Rank by tsunami deaths; ties share a rank.",
+            "constraints": {
+              "minimum": 1
+            }
+          },
+          {
+            "name": "id",
+            "type": "integer",
+            "description": "NOAA's event number, as in events.csv.",
+            "constraints": {
+              "required": true
+            }
+          },
+          {
+            "name": "event",
+            "type": "string",
+            "description": "Familiar name of the tsunami, usually where it started."
+          },
+          {
+            "name": "year",
+            "type": "integer",
+            "description": "Year. Negative years are BC."
+          },
+          {
+            "name": "country",
+            "type": "string",
+            "description": "Country where the tsunami started."
+          },
+          {
+            "name": "cause",
+            "type": "string",
+            "description": "What set off the tsunami.",
+            "constraints": {
+              "enum": [
+                "Unknown",
+                "Earthquake",
+                "Questionable earthquake",
+                "Earthquake and landslide",
+                "Volcano and earthquake",
+                "Volcano, earthquake and landslide",
+                "Volcano",
+                "Volcano and landslide",
+                "Landslide",
+                "Meteorological",
+                "Explosion",
+                "Astronomical tide"
+              ]
+            }
+          },
+          {
+            "name": "deaths",
+            "type": "integer",
+            "description": "Deaths from the tsunami. Can include people killed by the earthquake where the two were never counted apart.",
+            "constraints": {
+              "minimum": 1
+            }
+          },
+          {
+            "name": "total_deaths",
+            "type": "integer",
+            "description": "Deaths from the tsunami and whatever caused it together.",
+            "constraints": {
+              "minimum": 1
+            }
+          }
+        ]
+      }
+    },
+    {
+      "path": "data/highest-waves.csv",
+      "name": "highest-waves",
+      "title": "The 20 highest tsunamis on record (and ties)",
+      "mediatype": "text/csv",
+      "format": "csv",
+      "encoding": "utf-8",
+      "schema": {
+        "primaryKey": [
+          "id"
+        ],
+        "fields": [
+          {
+            "name": "rank",
+            "type": "integer",
+            "description": "Rank by height; ties share a rank.",
+            "constraints": {
+              "minimum": 1
+            }
+          },
+          {
+            "name": "id",
+            "type": "integer",
+            "description": "NOAA's event number, as in events.csv.",
+            "constraints": {
+              "required": true
+            }
+          },
+          {
+            "name": "event",
+            "type": "string",
+            "description": "Familiar name of the tsunami, usually where it started."
+          },
+          {
+            "name": "year",
+            "type": "integer",
+            "description": "Year. Negative years are BC."
+          },
+          {
+            "name": "country",
+            "type": "string",
+            "description": "Country where the tsunami started."
+          },
+          {
+            "name": "cause",
+            "type": "string",
+            "description": "What set off the tsunami.",
+            "constraints": {
+              "enum": [
+                "Unknown",
+                "Earthquake",
+                "Questionable earthquake",
+                "Earthquake and landslide",
+                "Volcano and earthquake",
+                "Volcano, earthquake and landslide",
+                "Volcano",
+                "Volcano and landslide",
+                "Landslide",
+                "Meteorological",
+                "Explosion",
+                "Astronomical tide"
+              ]
+            }
+          },
+          {
+            "name": "max_water_height_m",
+            "type": "number",
+            "description": "Highest point the water reached above sea level (or above the lake), in metres.",
+            "constraints": {
+              "minimum": 0
+            }
+          },
+          {
+            "name": "deaths",
+            "type": "integer",
+            "description": "Deaths from the tsunami. Blank means no number recorded.",
+            "constraints": {
+              "minimum": 1
+            }
+          }
+        ]
+      }
+    },
+    {
+      "path": "data/excluded-entries.csv",
+      "name": "excluded-entries",
+      "title": "Entries NOAA rates as errors or as seiches (standing waves), not tsunamis",
+      "mediatype": "text/csv",
+      "format": "csv",
+      "encoding": "utf-8",
+      "schema": {
+        "primaryKey": [
+          "id"
+        ],
+        "fields": [
+          {
+            "name": "id",
+            "type": "integer",
+            "description": "NOAA's event number.",
+            "constraints": {
+              "required": true
+            }
+          },
+          {
+            "name": "year",
+            "type": "integer",
+            "description": "Year. Negative years are BC, so -426 is 426 BC.",
+            "constraints": {
+              "required": true,
+              "minimum": -2000
+            }
+          },
+          {
+            "name": "month",
+            "type": "integer",
+            "description": "Month, 1 to 12. Blank if not known.",
+            "constraints": {
+              "minimum": 1,
+              "maximum": 12
+            }
+          },
+          {
+            "name": "day",
+            "type": "integer",
+            "description": "Day of the month. Blank if not known.",
+            "constraints": {
+              "minimum": 1,
+              "maximum": 31
+            }
+          },
+          {
+            "name": "date",
+            "type": "date",
+            "description": "Full date (YYYY-MM-DD) when year, month and day are all known and the year is AD. In universal time for modern events, so the local date can be a day different."
+          },
+          {
+            "name": "country",
+            "type": "string",
+            "description": "Country, or sea, where the tsunami started, not every country it hit."
+          },
+          {
+            "name": "location",
+            "type": "string",
+            "description": "Place where the tsunami started, as NOAA names it."
+          },
+          {
+            "name": "region",
+            "type": "string",
+            "description": "NOAA's region, such as Mediterranean Sea or Japan."
+          },
+          {
+            "name": "latitude",
+            "type": "number",
+            "description": "Latitude of the source in degrees. Approximate before 1900.",
+            "constraints": {
+              "minimum": -90,
+              "maximum": 90
+            }
+          },
+          {
+            "name": "longitude",
+            "type": "number",
+            "description": "Longitude of the source in degrees. Approximate before 1900.",
+            "constraints": {
+              "minimum": -180,
+              "maximum": 180
+            }
+          },
+          {
+            "name": "cause",
+            "type": "string",
+            "description": "What set off the tsunami, in NOAA's words.",
+            "constraints": {
+              "enum": [
+                "Unknown",
+                "Earthquake",
+                "Questionable earthquake",
+                "Earthquake and landslide",
+                "Volcano and earthquake",
+                "Volcano, earthquake and landslide",
+                "Volcano",
+                "Volcano and landslide",
+                "Landslide",
+                "Meteorological",
+                "Explosion",
+                "Astronomical tide"
+              ]
+            }
+          },
+          {
+            "name": "validity",
+            "type": "string",
+            "description": "How sure NOAA is that it happened.",
+            "constraints": {
+              "enum": [
+                "Erroneous entry",
+                "Seiche only"
+              ]
+            }
+          },
+          {
+            "name": "earthquake_magnitude",
+            "type": "number",
+            "description": "Magnitude of the earthquake, where there was one and it is known.",
+            "constraints": {
+              "minimum": 0,
+              "maximum": 10
+            }
+          },
+          {
+            "name": "max_water_height_m",
+            "type": "number",
+            "description": "Highest point the water reached above sea level (or above the lake), in metres, at any place it was measured.",
+            "constraints": {
+              "minimum": 0
+            }
+          },
+          {
+            "name": "places_observed",
+            "type": "integer",
+            "description": "Number of places where NOAA has a record of the wave.",
+            "constraints": {
+              "minimum": 0
+            }
+          },
+          {
+            "name": "deaths",
+            "type": "integer",
+            "description": "Deaths from the tsunami. Can include people killed by the earthquake where the two were never counted apart. Blank means no number recorded, not zero.",
+            "constraints": {
+              "minimum": 1
+            }
+          },
+          {
+            "name": "deaths_range",
+            "type": "string",
+            "description": "Tsunami deaths as a range. Present for some events that have no exact number.",
+            "constraints": {
+              "enum": [
+                "1 to 50",
+                "51 to 100",
+                "101 to 1,000",
+                "Over 1,000"
+              ]
+            }
+          },
+          {
+            "name": "total_deaths",
+            "type": "integer",
+            "description": "Deaths from the tsunami and whatever caused it together, such as the earthquake or eruption.",
+            "constraints": {
+              "minimum": 1
+            }
+          },
+          {
+            "name": "total_deaths_range",
+            "type": "string",
+            "description": "Total deaths as a range.",
+            "constraints": {
+              "enum": [
+                "1 to 50",
+                "51 to 100",
+                "101 to 1,000",
+                "Over 1,000"
+              ]
+            }
+          },
+          {
+            "name": "inland_water",
+            "type": "string",
+            "description": "yes if the wave was in a lake or river, no if it was in the sea.",
+            "constraints": {
+              "enum": [
+                "yes",
+                "no"
+              ]
+            }
+          }
+        ]
+      }
+    }
+  ],
+  "views": [
+    {
+      "name": "deadliest-since-1900",
+      "title": "The 2004 tsunami killed 12 times as many people as any other since 1900",
+      "description": "Deaths in the ten deadliest tsunamis since 1900. About 228,000 people died or went missing around the Indian Ocean in 2004. All the other tsunamis since 1900 together killed about 69,000. Some counts, including those for 2004 and 2011, take in people killed by the earthquake itself.",
+      "resources": [
+        "deadliest-since-1900"
+      ],
+      "specType": "vega-lite",
+      "spec": {
+        "width": "container",
+        "height": 360,
+        "transform": [
+          {
+            "calculate": "toNumber(datum.rank)",
+            "as": "r"
+          },
+          {
+            "filter": "datum.r <= 10"
+          },
+          {
+            "calculate": "toNumber(datum.deaths)",
+            "as": "v"
+          },
+          {
+            "calculate": "format(datum.v, ',')",
+            "as": "lab"
+          },
+          {
+            "calculate": "datum.event + ', ' + (isDate(datum.year) ? utcyear(datum.year) : toNumber(datum.year))",
+            "as": "name"
+          }
+        ],
+        "encoding": {
+          "y": {
+            "field": "name",
+            "type": "nominal",
+            "title": null,
+            "sort": {
+              "field": "v",
+              "op": "max",
+              "order": "descending"
+            },
+            "axis": {
+              "labelLimit": 240,
+              "ticks": false,
+              "domain": false
+            }
+          },
+          "x": {
+            "field": "v",
+            "type": "quantitative",
+            "title": "Deaths",
+            "scale": {
+              "domain": [
+                0,
+                265000
+              ],
+              "nice": false
+            },
+            "axis": {
+              "format": ",d",
+              "tickCount": 6,
+              "grid": false
+            }
+          }
+        },
+        "config": {
+          "view": {
+            "stroke": null
+          }
+        },
+        "layer": [
+          {
+            "mark": {
+              "type": "bar"
+            },
+            "encoding": {
+              "color": {
+                "condition": {
+                  "test": "datum.r == 1",
+                  "value": "#111827"
+                },
+                "value": "#8b929d"
+              },
+              "tooltip": [
+                {
+                  "field": "name",
+                  "title": "Tsunami"
+                },
+                {
+                  "field": "cause",
+                  "title": "Cause"
+                },
+                {
+                  "field": "v",
+                  "title": "Deaths",
+                  "format": ",d"
+                }
+              ]
+            }
+          },
+          {
+            "mark": {
+              "type": "text",
+              "align": "left",
+              "dx": 5,
+              "color": "#4b5563"
+            },
+            "encoding": {
+              "text": {
+                "field": "lab",
+                "type": "nominal"
+              }
+            }
+          }
+        ]
+      }
+    },
+    {
+      "name": "highest-waves",
+      "title": "All ten of the highest tsunamis on record involved a landslide",
+      "description": "How high the water reached, in metres above sea level or the lake. Rock falling into a narrow bay or lake can throw water hundreds of metres up the opposite slope: 525 m at Lituya Bay, Alaska, in 1958 and 481 m at Tracy Arm, also in Alaska, in 2025. Only the wave at Vajont dam killed many people.",
+      "resources": [
+        "highest-waves"
+      ],
+      "specType": "vega-lite",
+      "spec": {
+        "width": "container",
+        "height": 360,
+        "transform": [
+          {
+            "calculate": "toNumber(datum.rank)",
+            "as": "r"
+          },
+          {
+            "filter": "datum.r <= 10"
+          },
+          {
+            "calculate": "toNumber(datum.max_water_height_m)",
+            "as": "v"
+          },
+          {
+            "calculate": "format(datum.v, '.0f') + ' m, ' + lower(datum.cause)",
+            "as": "lab"
+          },
+          {
+            "calculate": "datum.event + ', ' + (isDate(datum.year) ? utcyear(datum.year) : toNumber(datum.year))",
+            "as": "name"
+          }
+        ],
+        "encoding": {
+          "y": {
+            "field": "name",
+            "type": "nominal",
+            "title": null,
+            "sort": {
+              "field": "v",
+              "op": "max",
+              "order": "descending"
+            },
+            "axis": {
+              "labelLimit": 240,
+              "ticks": false,
+              "domain": false
+            }
+          },
+          "x": {
+            "field": "v",
+            "type": "quantitative",
+            "title": "Highest point reached, metres",
+            "scale": {
+              "domain": [
+                0,
+                760
+              ],
+              "nice": false
+            },
+            "axis": {
+              "format": ",d",
+              "tickCount": 6,
+              "grid": false
+            }
+          }
+        },
+        "config": {
+          "view": {
+            "stroke": null
+          }
+        },
+        "layer": [
+          {
+            "mark": {
+              "type": "bar"
+            },
+            "encoding": {
+              "color": {
+                "condition": {
+                  "test": "datum.r <= 2",
+                  "value": "#111827"
+                },
+                "value": "#8b929d"
+              },
+              "tooltip": [
+                {
+                  "field": "name",
+                  "title": "Tsunami"
+                },
+                {
+                  "field": "cause",
+                  "title": "Cause"
+                },
+                {
+                  "field": "v",
+                  "title": "Metres",
+                  "format": ".0f"
+                }
+              ]
+            }
+          },
+          {
+            "mark": {
+              "type": "text",
+              "align": "left",
+              "dx": 5,
+              "color": "#4b5563"
+            },
+            "encoding": {
+              "text": {
+                "field": "lab",
+                "type": "nominal"
+              }
+            }
+          }
+        ]
+      }
+    }
+  ]
+}
