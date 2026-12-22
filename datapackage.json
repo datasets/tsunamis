@@ -1,7 +1,7 @@
 {
   "name": "tsunamis",
   "title": "Tsunamis: Causes, Wave Heights and Deaths",
-  "description": "Every recorded tsunami since 2000 BC: date, place, cause, how certain it is, highest wave and deaths. The one in the Indian Ocean in 2004 accounts for about three in four of all tsunami deaths since 1900.",
+  "description": "Almost 2,900 reported tsunamis since 2000 BC: date, place, cause, certainty, highest water and deaths. The Indian Ocean one in 2004 accounts for about three in four recorded deaths since 1900.",
   "keywords": [
     "tsunamis",
     "list of tsunamis",
@@ -191,7 +191,7 @@
           {
             "name": "max_water_height_m",
             "type": "number",
-            "description": "Highest point the water reached above sea level (or above the lake), in metres, at any place it was measured.",
+            "description": "Highest water level NOAA gives for the event at any place, in metres: how far above sea level (or the lake) the water reached on land, or, for a tide gauge, half the wave's trough-to-crest height less the normal tide.",
             "constraints": {
               "minimum": 0
             }
@@ -263,7 +263,7 @@
     {
       "path": "data/deadliest-since-1900.csv",
       "name": "deadliest-since-1900",
-      "title": "The 20 deadliest tsunamis since 1900 (and ties)",
+      "title": "The 20 deadliest probable or definite tsunamis since 1900 (and ties)",
       "mediatype": "text/csv",
       "format": "csv",
       "encoding": "utf-8",
@@ -346,7 +346,7 @@
     {
       "path": "data/highest-waves.csv",
       "name": "highest-waves",
-      "title": "The 20 highest tsunamis on record (and ties)",
+      "title": "The 20 highest probable or definite tsunamis (and ties)",
       "mediatype": "text/csv",
       "format": "csv",
       "encoding": "utf-8",
@@ -410,7 +410,7 @@
           {
             "name": "max_water_height_m",
             "type": "number",
-            "description": "Highest point the water reached above sea level (or above the lake), in metres.",
+            "description": "Highest water level NOAA gives for the event at any place, in metres: how far above sea level (or the lake) the water reached on land, or, for a tide gauge, half the wave's trough-to-crest height less the normal tide.",
             "constraints": {
               "minimum": 0
             }
@@ -418,10 +418,15 @@
           {
             "name": "deaths",
             "type": "integer",
-            "description": "Deaths from the tsunami. Blank means no number recorded.",
+            "description": "Deaths from the tsunami. Blank means no exact number recorded.",
             "constraints": {
               "minimum": 1
             }
+          },
+          {
+            "name": "deaths_range",
+            "type": "string",
+            "description": "Tsunami deaths as a range. Present for some events that have no exact number."
           }
         ]
       }
@@ -555,7 +560,7 @@
           {
             "name": "max_water_height_m",
             "type": "number",
-            "description": "Highest point the water reached above sea level (or above the lake), in metres, at any place it was measured.",
+            "description": "Highest water level NOAA gives for the event at any place, in metres: how far above sea level (or the lake) the water reached on land, or, for a tide gauge, half the wave's trough-to-crest height less the normal tide.",
             "constraints": {
               "minimum": 0
             }
@@ -629,7 +634,7 @@
     {
       "name": "deadliest-since-1900",
       "title": "The 2004 tsunami killed 12 times as many people as any other since 1900",
-      "description": "Deaths in the ten deadliest tsunamis since 1900. About 228,000 people died or went missing around the Indian Ocean in 2004. All the other tsunamis since 1900 together killed about 69,000. Some counts, including those for 2004 and 2011, take in people killed by the earthquake itself.",
+      "description": "Recorded deaths in the ten deadliest tsunamis since 1900. About 228,000 people died or went missing around the Indian Ocean in 2004. All the others since 1900 have about 69,000 between them. Some counts, including 2004, 2011 and Sulawesi 2018, take in people killed by the earthquake; for Sulawesi that may be most of them.",
       "resources": [
         "deadliest-since-1900"
       ],
@@ -746,8 +751,8 @@
     },
     {
       "name": "highest-waves",
-      "title": "All ten of the highest tsunamis on record involved a landslide",
-      "description": "How high the water reached, in metres above sea level or the lake. Rock falling into a narrow bay or lake can throw water hundreds of metres up the opposite slope: 525 m at Lituya Bay, Alaska, in 1958 and 481 m at Tracy Arm, also in Alaska, in 2025. Only the wave at Vajont dam killed many people.",
+      "title": "The ten highest tsunamis all involved a landslide, and one reached 525 metres",
+      "description": "How high the water reached, in metres above sea level or the lake, counting tsunamis rated probable or definite. Rock falling into a narrow bay can throw water hundreds of metres up the opposite slope, as at Lituya Bay, Alaska, in 1958. Only the wave at Vajont dam is recorded as killing more than 100 people.",
       "resources": [
         "highest-waves"
       ],

@@ -1,22 +1,22 @@
-rank,id,event,year,country,cause,max_water_height_m,deaths
-1,1880,"Lituya Bay, Alaska",1958,USA,Earthquake and landslide,524.6,5
-2,6045,"Tracy Arm, Alaska",2025,USA,Landslide,481,
-3,3018,"Mount St. Helens, USA",1980,USA,Volcano and landslide,250,
-4,5569,"Vajont dam, Italy",1963,Italy,Landslide,235,2000
-5,5911,"Dickson Fjord, Greenland",2023,Greenland,Landslide,200,
-6,5596,"Taan Fjord, Alaska",2015,USA,Landslide,193,
-7,6168,"Ecstall River, Canada",2022,Canada,Landslide,170,
-8,1694,"Lituya Bay, Alaska",1936,USA,Landslide,149.35,
-9,6167,"Altar volcano, Ecuador",2000,Ecuador,Volcano and landslide,125,13
-10,805,"Lituya Bay, Alaska",1853,USA,Landslide,120,
-11,315,"Banda Sea, Indonesia",1674,Indonesia,Earthquake and landslide,100,2244
-12,6038,"Valtellina, Italy",1987,Italy,Landslide,95,22
-13,3,"Santorini, Greece",-1610,Greece,Volcano,90,
-13,419,"Hokkaido, Japan",1741,Japan,Volcano and landslide,90,2000
-13,5651,"Karrat Fjord, Greenland",2017,Greenland,Landslide,90,4
-13,5714,"Bureya, Russia",2018,Russia,Landslide,90,
-17,551,"Shumagin Islands, Alaska",1788,USA,Earthquake,88,
-18,503,"Ryukyu Islands, Japan",1771,Japan,Earthquake,85.4,13486
-19,5699,"Krakatau, Indonesia",2018,Indonesia,Volcano and landslide,85,437
-20,5908,Iceland,1967,Iceland,Landslide,75,
-20,5808,"Lake Nyos, Cameroon",1986,Cameroon,Volcano,75,
+rank,id,event,year,country,cause,max_water_height_m,deaths,deaths_range
+1,1880,"Lituya Bay, Alaska",1958,USA,Earthquake and landslide,524.6,5,1 to 50
+2,6045,"Tracy Arm, Alaska",2025,USA,Landslide,481,,
+3,3018,"Mount St. Helens, USA",1980,USA,Volcano and landslide,250,,
+4,5569,"Vajont dam, Italy",1963,Italy,Landslide,235,2000,"Over 1,000"
+5,5911,"Dickson Fjord, Greenland",2023,Greenland,Landslide,200,,
+6,5596,"Taan Fjord, Alaska",2015,USA,Landslide,193,,
+7,6168,"Ecstall River, Canada",2022,Canada,Landslide,170,,
+8,1694,"Lituya Bay, Alaska",1936,USA,Landslide,149.35,,
+9,6167,"Altar volcano, Ecuador",2000,Ecuador,Volcano and landslide,125,13,1 to 50
+10,805,"Lituya Bay, Alaska",1853,USA,Landslide,120,,51 to 100
+11,315,"Banda Sea, Indonesia",1674,Indonesia,Earthquake and landslide,100,2244,"Over 1,000"
+12,6038,"Valtellina, Italy",1987,Italy,Landslide,95,22,1 to 50
+13,3,"Santorini, Greece",-1610,Greece,Volcano,90,,"101 to 1,000"
+13,419,"Hokkaido, Japan",1741,Japan,Volcano and landslide,90,2000,"Over 1,000"
+13,5651,"Karrat Fjord, Greenland",2017,Greenland,Landslide,90,4,1 to 50
+13,5714,"Bureya, Russia",2018,Russia,Landslide,90,,
+17,551,"Shumagin Islands, Alaska",1788,USA,Earthquake,88,,"101 to 1,000"
+18,503,"Ryukyu Islands, Japan",1771,Japan,Earthquake,85.4,13486,"Over 1,000"
+19,5699,"Krakatau, Indonesia",2018,Indonesia,Volcano and landslide,85,437,"101 to 1,000"
+20,5908,Iceland,1967,Iceland,Landslide,75,,
+20,5808,"Lake Nyos, Cameroon",1986,Cameroon,Volcano,75,,

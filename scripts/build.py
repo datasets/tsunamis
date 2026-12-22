@@ -130,5 +130,6 @@ write("events.csv", COLS, kept)
 write("excluded-entries.csv", COLS, out)
 write("deadliest-since-1900.csv", ["rank", "id", "event", "year", "country", "cause", "deaths", "total_deaths"],
       top([r for r in kept if r["year"] >= 1900], "deaths"))
-write("highest-waves.csv", ["rank", "id", "event", "year", "country", "cause", "max_water_height_m", "deaths"],
+write("highest-waves.csv", ["rank", "id", "event", "year", "country", "cause", "max_water_height_m", "deaths",
+                           "deaths_range"],
       top(kept, "max_water_height_m"))
