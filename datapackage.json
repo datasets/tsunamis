@@ -686,14 +686,18 @@
             "scale": {
               "domain": [
                 0,
-                265000
+                315000
               ],
               "nice": false
             },
             "axis": {
               "format": ",d",
-              "tickCount": 6,
-              "grid": false
+              "grid": false,
+              "values": [
+                0,
+                100000,
+                200000
+              ]
             }
           }
         },
